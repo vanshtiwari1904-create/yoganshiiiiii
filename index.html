@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yoganshi’s Christmas Universe</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1733;--pine:#123c31;--red:#b8243c;--gold:#e9c77b;--cream:#fff4dc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.6 Nunito,system-ui,sans-serif;color:var(--cream);background:radial-gradient(circle at 70% 0,#243a70,var(--navy) 55%,#071022);min-height:100vh;text-align:center;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:.4em 0}
+h1{font-size:clamp(2.4rem,10vw,5rem);color:var(--gold)}h2{font-size:clamp(1.7rem,6vw,2.8rem)}
+button{font:700 1rem Nunito,system-ui,sans-serif;cursor:pointer;color:inherit;border:0;background:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn{background:var(--gold);color:#231a08;padding:13px 24px;border-radius:40px;box-shadow:0 0 24px #e9c77b66;margin:12px 6px}
+.btn:disabled{opacity:.5;cursor:wait}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:8}
+.view{display:none;max-width:900px;margin:auto;padding:70px 16px 60px}
+.view.on{display:block;animation:in .7s ease}
+@keyframes in{from{opacity:0;transform:scale(.96)}}
+.lights{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #2d5a45;z-index:7;pointer-events:none}
+.lights i{width:9px;height:13px;border-radius:50%;background:#444}
+.lit .lights i{background:var(--gold);box-shadow:0 0 12px 3px currentColor;color:var(--gold);animation:tw 1.6s infinite alternate}
+.lit .lights i:nth-child(3n){background:#ff5268;color:#ff5268;animation-delay:.5s}
+.lit .lights i:nth-child(3n+1){background:#63e0b0;color:#63e0b0;animation-delay:1s}
+@keyframes tw{to{opacity:.35}}
+#tools{position:fixed;bottom:10px;right:10px;z-index:10;display:flex;gap:6px}
+#tools button{background:#071022dd;border:1px solid var(--gold);border-radius:30px;padding:6px 11px;font-size:.8rem}
+.glass{background:#ffffff12;border:1px solid #e9c77b55;border-radius:22px;padding:20px;margin:18px auto;max-width:560px;backdrop-filter:blur(8px)}
+.out{min-height:90px;font:500 1.2rem/1.5 Fraunces,Georgia,serif;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.pop{animation:pop .5s cubic-bezier(.3,1.7,.5,1)}@keyframes pop{from{transform:scale(.3);opacity:0}}
+.shake{animation:shake .12s 12}@keyframes shake{33%{transform:translateX(-8px) rotate(-4deg)}66%{transform:translateX(8px) rotate(4deg)}}
+.tree{position:relative;width:min(330px,90vw);height:400px;margin:40px auto 10px}
+.tree:before{content:"";position:absolute;inset:0 0 35px;background:linear-gradient(#2f7a5b,var(--pine));clip-path:polygon(50% 0,72% 27%,62% 27%,86% 58%,73% 58%,100% 100%,0 100%,27% 58%,14% 58%,38% 27%,28% 27%);transition:filter 2.5s}
+.tree:after{content:"";position:absolute;bottom:0;left:43%;width:14%;height:36px;background:#6b3f24}
+.dim:before{filter:brightness(.25)}
+.star{position:absolute;top:-30px;left:calc(50% - 25px);width:50px;font-size:44px;color:var(--gold);text-shadow:0 0 22px var(--gold);z-index:2}
+.orn{position:absolute;width:34px;height:34px;margin-left:-17px;border-radius:50%;box-shadow:inset -6px -6px 10px #0006,0 0 14px currentColor;background:currentColor;z-index:1;animation:tw 2s infinite alternate}
+.orn.used{opacity:.45;animation:pop .5s}
+.village{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:34px 14px;margin:50px 0 24px}
+.house{position:relative;background:var(--c);border-radius:6px 6px 0 0;padding:14px 8px 10px;border-bottom:12px solid #eef6ff;min-height:130px}
+.house:before{content:"";position:absolute;left:-7px;right:-7px;bottom:100%;height:34px;background:#eef6ff;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.house b{display:block;font-size:2.4rem}.house.seen:after{content:"✓ visited";display:block;font-size:.75rem;color:var(--gold)}
+.house:hover{transform:translateY(-5px)}
+.folk{display:flex;justify-content:center;align-items:flex-end;gap:18px;flex-wrap:wrap;font-size:3.6rem}
+.folk button{font-size:inherit;line-height:1.1}
+.dance{animation:dance .4s 6}@keyframes dance{50%{transform:translateY(-22px) rotate(20deg)}}
+.melt{animation:melt 2.6s}@keyframes melt{40%,65%{transform:scale(1.7,.08);transform-origin:bottom;opacity:.6}}
+.santa{position:relative;width:70px;height:84px}
+.santa i{position:absolute;display:block}
+.gifts{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin:40px 0}
+.gift{width:120px;font-size:.85rem}
+.box{display:block;height:90px;margin:0 auto 8px;width:var(--w,96px);border-radius:var(--r,6px);background:linear-gradient(90deg,transparent 42%,var(--rib) 42% 58%,transparent 58%),var(--bg);border-top:14px solid var(--rib);box-shadow:0 10px 24px #0008;animation:var(--a) 2.2s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-10px)}}@keyframes wig{50%{transform:rotate(6deg)}}@keyframes beat{50%{transform:scale(1.1)}}@keyframes glow{50%{box-shadow:0 0 38px var(--gold)}}
+.donut{width:150px;height:150px;border-radius:50%;margin:14px auto;position:relative;background:radial-gradient(circle,transparent 22px,#c98542 23px 29px,#ff8fb8 30px 64px,#d99752 65px);filter:drop-shadow(0 12px 12px #0008);animation:pop .8s,bob 3s 1s infinite}
+.donut i{position:absolute;width:5px;height:14px;border-radius:4px}
+.receipt{background:var(--cream);color:#2a2118;text-align:left;font-size:.9rem;padding:20px;max-width:380px;margin:16px auto;border-bottom:6px dashed var(--navy)}
+.receipt p{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted #9a8a70}
+.stamp{display:inline-block;border:4px double var(--red);color:var(--red);font-weight:800;padding:6px 10px;transform:rotate(-8deg);margin-top:12px;animation:pop .6s 1s both}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.stats div{background:linear-gradient(135deg,#123c31,#0b1733);border:1px solid var(--gold);border-radius:14px;padding:14px;font-size:.8rem}
+.stats b{display:block;font:800 1.35rem Fraunces,Georgia,serif;color:var(--gold)}
+.gear{display:inline-block;font-size:3.5rem;color:var(--gold)}.spin{animation:spin 1s linear}@keyframes spin{to{transform:rotate(720deg)}}
+.big{width:200px;height:170px;--w:200px;--bg:linear-gradient(135deg,#f8e3a3,#b98b32);--rib:#b8243c;--a:glow;margin:30px auto}
+.big.big{height:170px}
+.cert{background:var(--cream);color:#2a2118;border:10px double #b98b32;padding:24px;margin:24px auto;max-width:520px}
+.conf{position:fixed;top:-12px;width:8px;height:14px;z-index:9;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.conf{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas><div class="lights" id="lights"></div>
+
+<main>
+<section class="view on" id="loading"><h2>Untangling the fairy lights…</h2></section>
+
+<section class="view" id="intro">
+ <div class="tree dim" id="introTree"><span class="star">★</span></div>
+ <h1>YOGANSHIIII!! 🎄</h1>
+ <p>Someone has prepared a tiny Christmas universe for you.</p>
+ <p><small>Warning: Contains excessive Christmas magic, questionable financial decisions and absolutely no expensive gifts.</small></p>
+ <button class="btn" id="enter">ENTER YOUR CHRISTMAS UNIVERSE ✨</button>
+</section>
+
+<section class="view" id="village">
+ <button class="star" style="position:static" id="vstar" aria-label="Christmas star">★</button>
+ <h2>Yoganshi’s Christmas Village</h2>
+ <p id="prog" aria-live="polite"></p><progress id="bar" max="5" value="0"></progress>
+ <div class="village">
+  <button class="house" data-go="treeRoom" style="--c:#1d5c45"><b>🎄</b>Tree of Surprises</button>
+  <button class="house" data-go="factory" style="--c:#9c2138"><b>🎁</b>Mystery Gift Factory</button>
+  <button class="house" data-go="finance" style="--c:#6d551f"><b>💸</b>Department of Finance</button>
+  <button class="house" data-go="donuts" style="--c:#a24d75"><b>🍩</b>Donut Emergency Room</button>
+  <button class="house" data-go="wishes" style="--c:#3b3f8f"><b>✨</b>Wish Machine</button>
+ </div>
+ <div class="folk">
+  <div class="santa">
+   <i style="left:8px;top:0;border:27px solid transparent;border-top:0;border-bottom:32px solid #b8243c"></i>
+   <i style="left:10px;top:28px;width:50px;height:36px;background:#f1c5a0;border-radius:40%"></i>
+   <i style="left:6px;top:50px;width:58px;height:34px;background:#fff;border-radius:20% 20% 50% 50%"></i>
+   <i style="left:22px;top:37px;width:5px;height:5px;background:#222"></i><i style="left:43px;top:37px;width:5px;height:5px;background:#222"></i>
+   <button id="nose" aria-label="Santa’s nose" style="position:absolute;left:27px;top:42px;width:16px;height:16px;border-radius:50%;background:#e0525f"></button>
+  </div>
+  <button id="deer" aria-label="Reindeer">🦌</button>
+  <button id="snowman" aria-label="Snowman">⛄</button>
+  <button id="book" aria-label="A closed book">📕</button>
+ </div>
+ <div class="glass out" id="egg" aria-live="polite">The villagers look suspiciously clickable.</div>
+ <button class="btn" id="toFinal"></button><br>
+ <button id="nope" style="font-size:.7rem;background:var(--red);padding:4px 10px;border-radius:4px;margin-top:40px">DO NOT PRESS</button>
+</section>
+
+<section class="view" id="treeRoom">
+ <h2>The Tree of Surprises</h2><p>Every ornament is hiding something different.</p>
+ <div class="tree" id="tree"><button class="star" id="tstar" aria-label="Tree star">★</button></div>
+ <div class="glass out" id="treeOut" aria-live="polite">Pick an ornament.</div>
+</section>
+
+<section class="view" id="factory">
+ <h2>The Mystery Gift Factory</h2><p>Quality control has been asleep since Tuesday.</p>
+ <div class="gifts" id="gifts"></div><div class="glass out" id="giftOut" aria-live="polite">Choose a box.</div>
+</section>
+
+<section class="view" id="finance">
+ <h2>The Broke Student’s Department of Finance</h2>
+ <div class="stats" id="stats"></div>
+ <button class="btn" id="report">CHECK MY CHRISTMAS FINANCIAL REPORT</button><div id="reportOut"></div>
+</section>
+
+<section class="view" id="donuts">
+ <h2>The Donut Emergency Room</h2>
+ <div class="donut" data-d></div>
+ <button class="btn" id="order">ORDER EMERGENCY HAPPINESS</button><div id="donutOut" aria-live="polite"></div>
+</section>
+
+<section class="view" id="wishes">
+ <h2>The Christmas Wish Machine</h2>
+ <div class="glass"><span class="gear" id="g1">⚙</span> <span class="gear" id="g2">⚙</span><div class="out" id="wishOut" aria-live="polite">The machine is warm and ready.</div><button class="btn" id="wish">PULL THE LEVER</button></div>
+</section>
+
+<section class="view" id="final">
+ <h2>Okay, Yoganshi. One last gift.</h2>
+ <p>Something truly luxurious. Something exclusive. Something that took an unreasonable amount of effort.</p>
+ <div class="box big" id="bigBox"></div>
+ <button class="btn" id="unlock">UNLOCK YOUR FINAL CHRISTMAS GIFT 🎁</button>
+ <div id="finalOut" aria-live="assertive"></div>
+</section>
+</main>
+
+<button class="btn" id="back" hidden>← Back to village</button>
+<div id="tools" hidden><button id="music">♪ Music: off</button><button id="mute">Sound: on</button><button id="snowBtn">Snow: gentle</button></div>
+
+<script>
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const redo=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+const say=(el,html)=>{el.innerHTML=html;redo(el,'pop')};
+
+/* Sound is synthesised, so there are no audio files to break or license */
+let ac,master,muted=false,tune=null;
+function audio(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination)}if(ac.state==='suspended')ac.resume()}catch(e){ac=null}return ac}
+function note(f,t=0,d=.25,v=.08){if(!audio()||!f)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(master);o.start(s);o.stop(s+d)}
+const chime=()=>[523,659,784,1047].forEach((f,i)=>note(f,i*.09,.4));
+const blip=()=>note(880,0,.15);
+// Jingle Bells (1857, public domain)
+const E=330,F=349,G=392,C=262,D=294,song=[E,E,E,0,E,E,E,0,E,G,C,D,E,0,0,0,F,F,F,F,F,E,E,E,E,D,D,E,D,0,G,0];
+let step=0;
+function music(on){clearInterval(tune);tune=null;if(on&&audio())tune=setInterval(()=>note(song[step++%song.length],0,.45,.045),280);$('music').textContent='♪ Music: '+(tune?'on':'off')}
+$('music').onclick=()=>music(!tune);
+$('mute').onclick=e=>{muted=!muted;if(audio())master.gain.value=muted?0:1;e.target.textContent='Sound: '+(muted?'muted':'on')};
+
+/* Snow: three depths, three intensities */
+const cv=$('snow'),cx=cv.getContext('2d');let flakes=[],level=1;
+const levels=[['off',0],['gentle',80],['blizzard',260]];
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function setSnow(n){flakes=Array.from({length:calm?n/5:n},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.8+.6}))}
+(function draw(){cx.clearRect(0,0,cv.width,cv.height);for(const f of flakes){if(!calm){f.y=(f.y+f.r*.35)%cv.height;f.x+=Math.sin(f.y/40)*.3}cx.globalAlpha=f.r/3.4;cx.fillStyle='#fff';cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}requestAnimationFrame(draw)})();
+setSnow(80);
+$('snowBtn').onclick=e=>{level=(level+1)%3;setSnow(levels[level][1]);e.target.textContent='Snow: '+levels[level][0]};
+$('lights').innerHTML='<i></i>'.repeat(18);
+
+function confetti(n=90){const c=['#e9c77b','#ff5268','#63e0b0','#fff','#ff8fb8'];for(let i=0;i<n;i++){const p=document.createElement('i');p.className='conf';p.style.cssText=`left:${Math.random()*100}%;background:${c[i%5]};--x:${Math.random()*200-100}px;animation-delay:${Math.random()*.5}s`;document.body.append(p);setTimeout(()=>p.remove(),3300)}}
+function sprinkle(el){const c=['#fff','#ffe066','#5ad1ff','#7ee081','#8b5cf6'];for(let i=0;i<26;i++){const a=i*2.4,r=34+(i*7)%27;el.insertAdjacentHTML('beforeend',`<i style="left:${72+Math.cos(a)*r}px;top:${68+Math.sin(a)*r}px;background:${c[i%5]};transform:rotate(${i*47}deg)"></i>`)}}
+const donut='<div class="donut" data-new></div>';
+const fill=box=>box.querySelectorAll('[data-new]').forEach(d=>{sprinkle(d);d.removeAttribute('data-new')});
+all('[data-d]').forEach(sprinkle);
+
+/* Navigation and progress */
+const seen=new Set();
+function show(id){all('.view').forEach(v=>v.classList.toggle('on',v.id===id));$('back').hidden=['intro','village','loading'].includes(id);
+ if(document.querySelector(`[data-go="${id}"]`))seen.add(id);
+ all('.house').forEach(h=>h.classList.toggle('seen',seen.has(h.dataset.go)));
+ $('bar').value=seen.size;$('prog').textContent=`${seen.size} of 5 places explored`;
+ $('toFinal').textContent=seen.size<5?`🔒 Final gift: explore ${5-seen.size} more`:'Open your final gift 🎁';
+ scrollTo({top:0,behavior:calm?'auto':'smooth'})}
+all('[data-go]').forEach(b=>b.onclick=()=>{blip();show(b.dataset.go)});
+$('back').onclick=()=>show('village');$('back').style.cssText='display:block;margin:0 auto 70px';
+$('toFinal').onclick=()=>{if(seen.size<5){say($('egg'),'The gift elves insist: visit every building first.');$('egg').scrollIntoView({block:'center'})}else show('final')};
+$('enter').onclick=()=>{document.body.classList.add('lit');chime();music(true);setSnow(300);setTimeout(()=>setSnow(levels[level][1]),2500);$('tools').hidden=false;show('village');confetti(50)};
+
+/* Easter eggs */
+const egg=h=>{blip();say($('egg'),h)};
+const santa=['“Ho ho… have you seen my payslip? It is one (1) cookie.”','“I work one night a year and still no overtime.”','“Please stop booping management.”'];let s=0;
+$('nose').onclick=()=>egg(santa[s++%3]);
+$('deer').onclick=e=>{redo(e.currentTarget,'dance');[392,494,587,494].forEach((f,i)=>note(f,i*.15));egg('The reindeer has been waiting all year to perform this.')};
+let m=0,melting=false;
+$('snowman').onclick=async e=>{if(melting)return;const el=e.currentTarget;if(++m<3)return egg(m===1?'“Careful. I’m sensitive to attention.”':'“One more and I’m making a scene.”');melting=true;m=0;redo(el,'melt');egg('“I’M MELTIIING! Tell my carrot I loved it.”');await wait(2600);el.classList.remove('melt');egg('“I’m back. Nobody saw that.”');melting=false};
+$('book').onclick=e=>{e.currentTarget.textContent='📖';egg('Tucked between the pages, beside a pressed flower: <em>“May your next favourite story find you soon.”</em>')};
+$('vstar').onclick=()=>egg('Star’s secret: there’s another star on the big tree. It likes being tapped five times.');
+let t=0;
+$('tstar').onclick=()=>{t++;blip();if(t<5)say($('treeOut'),['The star blinks.','The star giggles.','Something is charging…','One. More. Tap.'][t-1]);else{t=0;chime();confetti(140);say($('treeOut'),'🌸 STAR POWER UNLOCKED! Your special anime transformation is complete. New ability: finding the cosiest reading spot instantly.')}};
+let n=0;
+$('nope').onclick=e=>{const w=['Did you read the button?','Seriously. It says do not.','The elves are now nervous.','FINAL WARNING. Santa has left his chair.'];blip();if(n<4){e.target.textContent=['Still don’t','DO. NOT.','PLEASE','…fine'][n];say($('egg'),w[n++])}else{n=0;e.target.textContent='DO NOT PRESS';confetti();say($('egg'),'<strong>You pressed it anyway. Interesting decision.</strong>')}$('egg').scrollIntoView({block:'center'})};
+
+/* Tree of surprises */
+const notes=['May your Christmas be full of happiness, good books and absolutely zero unnecessary stress.','Official reminder: You are legally allowed to do nothing productive during Christmas.','Santa has reviewed your year. He has decided that you deserve extra cookies.','Why did the ornament go to school? To get a little brighter.','Compliment delivery: you have a lovely eye for the little things.','Challenge: photograph one pretty flower (or draw a questionable one).','What do snowmen eat for breakfast? Frosted flakes.','You seem like someone who makes ordinary things more fun.','Challenge: give an anime-style dramatic speech to your next snack.','May your bookmark never fall out at the worst moment.','Your appreciation of cute things is, officially, excellent taste.','Breaking news: elf caught wrapping himself. Says he wanted to be present.'];
+const spots=[[50,60],[42,105],[58,112],[35,170],[50,155],[66,175],[28,230],[52,220],[73,238],[18,310],[48,295],[80,315]];
+spots.forEach(([x,y],i)=>{const b=document.createElement('button');b.className='orn';b.setAttribute('aria-label','Ornament '+(i+1));b.style.cssText=`left:${x}%;top:${y}px;color:${['#ff5268','#e9c77b','#5ab8ff','#ff8fb8'][i%4]}`;b.onclick=()=>{note(600+i*50,0,.3);redo(b,'used');say($('treeOut'),notes[i])};$('tree').append(b)});
+
+/* Gift factory */
+const gifts=[
+ ['Happiness Box','#ff8fb8','#fff','bob','6px',`${donut}Emergency happiness supply 🍩<br>For days when life needs a little extra sweetness.`],
+ ['Luxury Box','#17130c','#e9c77b','glow','2px','<span style="font-size:3rem;text-shadow:0 0 30px gold">✨🤗✨</span>A lifetime supply of absolutely unlimited virtual hugs and good wishes.'],
+ ['Secret Box','#3b3f8f','#c9ceff','wig','22px','<span style="font-size:3rem">✉️</span>Your mission: Find one tiny thing today that makes you smile. Mission difficulty: Extremely easy. Reward: Unlimited happiness.'],
+ ['Santa Box','#b8243c','#63e0b0','beat','40% 40% 8px 8px','<span style="font-size:3.5rem">🎅</span>“I checked my list twice. You deserve a good Christmas. Unfortunately, my delivery budget has been transferred to another department.”'],
+ ['FORBIDDEN BOX','#000','#8b1e3f','glow','50% 50% 4px 4px','']];
+gifts.forEach(([name,bg,rib,a,r,msg],i)=>{const b=document.createElement('button');b.className='gift';b.innerHTML=`<span class="box" style="--bg:${bg};--rib:${rib};--a:${a};--r:${r}"></span>${name}`;
+ b.onclick=async()=>{const o=$('giftOut');redo(b.firstChild,'shake');blip();all('.gift').forEach(g=>g.disabled=true);
+  if(i===4){for(const x of['Verifying your luxury clearance…','Opening seven imaginary locks…','Please do not breathe near the merchandise…']){say(o,x);note(150,0,.6);await wait(1100)}say(o,'<strong>THIS GIFT IS TOO EXPENSIVE TO REVEAL.</strong>');await wait(2200);say(o,'Just kidding. I am broke.')}
+  else{await wait(600);say(o,msg);fill(o);chime();confetti(i?35:100)}
+  b.firstChild.style.animation='';all('.gift').forEach(g=>g.disabled=false);o.scrollIntoView({block:'nearest'})};$('gifts').append(b)});
+
+/* Finance */
+$('stats').innerHTML=[['Total Christmas budget','₹0.00'],['Creative effort','<span id="effort">0</span>%'],['Bank balance','Emotionally unavailable'],['Santa sponsorship','Rejected'],['Loan approval','Pending since birth'],['Donut procurement','Digitally successful'],['Actual physical gifts','Out of stock']].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
+let c=0;const count=setInterval(()=>{if(!$('finance').classList.contains('on'))return;c=Math.min(999999,c+27027);$('effort').textContent=c;if(c===999999)clearInterval(count)},50);
+$('report').onclick=()=>{chime();$('reportOut').innerHTML='<div class="receipt pop"><h3>CHRISTMAS EXPENDITURE REPORT</h3>'+[['Customer','Yoganshi'],['Luxury Christmas gift','₹0'],['Virtual donut','₹0'],['Unlimited good wishes','FREE'],['Website development','Too much effort'],['Emotional investment','Unlimited'],['Actual money spent','₹0'],['FINAL TOTAL','₹0'],['Status','BROKE BUT THOUGHTFUL']].map(([a,b])=>`<p><span>${a}</span><strong>${b}</strong></p>`).join('')+'<br>Dear Yoganshi, we regret to inform you that the Christmas department has exhausted its entire budget. The department apologises for the inconvenience.<br><br>Payment accepted in the form of one smile.<br>Please do not contact our finance department. It is currently crying.<br><div class="stamp">APPROVED BY THE DEPARTMENT OF GAREEBI™</div></div>'};
+
+/* Donut shop */
+$('order').onclick=async e=>{const b=e.target,o=$('donutOut');b.disabled=true;for(const x of['Preparing your donut…','Adding extra sprinkles…','Checking bank balance…','Delivery approved. It’s free because it doesn’t physically exist.']){say(o,`<p class="glass">${x}</p>`);blip();await wait(1100)}
+ o.innerHTML=`<p class="pop" style="font-size:3rem">📦</p>${donut}<div class="receipt pop"><h3>ORDER CONFIRMED!</h3>Item: 1 Premium Virtual Donut<br>Quantity: Unlimited happiness<br>Price: ₹0<br>Delivery: Instant<br>Calories: Imaginary<br>Payment: Friendship.</div>`;fill(o);chime();confetti();b.disabled=false};
+
+/* Wish machine */
+const wl=['your favourite songs always find you at the right time.','you discover books that you never want to put down.','your camera roll always be full of beautiful memories.','you have more reasons to laugh than reasons to worry.','your days include unexpected little moments of happiness.','the coming year surprise you in the best possible ways.','flowers show up in places you least expect them.','your next anime be brilliant all the way to the ending.','your tea or coffee always be the perfect temperature.','your phone battery survive when it matters.','you always find the cosy seat.','your plans work out, and the cancelled ones feel like a bonus nap.','you find something cute enough to make you stop and stare.','your donuts always have generous sprinkles.','good news arrive on an ordinary day.','you feel proud of something you make this year.'];
+let last=-1;
+$('wish').onclick=()=>{let i;do i=Math.random()*wl.length|0;while(i===last);last=i;redo($('g1'),'spin');redo($('g2'),'spin');chime();say($('wishOut'),'May '+wl[i])};
+
+/* Finale */
+$('unlock').onclick=async e=>{const b=e.target,box=$('bigBox'),o=$('finalOut');b.disabled=true;o.innerHTML='';box.style.display='';redo(box,'shake');
+ for(const x of[3,2,1]){say(o,`<h1>${x}</h1>`);note(300+(3-x)*120,0,.4);document.body.classList.toggle('lit');redo(box,'shake');await wait(1000)}
+ document.body.classList.add('lit');box.style.display='none';confetti(220);chime();
+ o.innerHTML=`<h2>CONGRATULATIONS!!</h2><p>You have officially received…</p>${donut}<h1>ONE PREMIUM VIRTUAL DONUT 🍩</h1><p>Unfortunately, the physical version was outside the approved budget.</p><p>Please accept this luxurious digital edition. It comes with unlimited imaginary sprinkles and zero delivery charges.</p>
+ <div class="cert"><h3>THE OFFICIAL CERTIFICATE OF CHRISTMAS GIFTING</h3><p>Presented to:</p><h2>Yoganshi</h2><p>Award: Most Luxurious Virtual Donut Recipient<br>Validity: Forever<br>Market value: ₹0<br>Sent with: 100% effort and 0% money.</p><div class="stamp">Approved by: The Department of Gareebi™</div></div>
+ <div class="glass"><p>Jokes apart, I hope this little corner of the internet made you smile.</p><h2>Merry Christmas, Yoganshi! 🎄</h2><p>Wishing you lots of happiness, laughter, lovely little surprises, good books, beautiful memories and a wonderful year ahead.</p><p>Keep smiling. You deserve all the good things.</p></div>`;
+ fill(o);b.textContent='Replay the final gift';b.disabled=false};
+
+setTimeout(()=>{show('intro');setTimeout(()=>$('introTree').classList.remove('dim'),200)},900);
+</script>
+</body>
+</html>
